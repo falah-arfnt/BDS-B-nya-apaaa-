@@ -1,0 +1,10 @@
+# Pastikan semua skrip shell dan berkas konfigurasi memakai akhir baris LF
+# agar berjalan konsisten di Windows (WSL2) maupun Linux.
+* text=auto eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.sql text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.cfg text eol=lf
+*.md text eol=lf

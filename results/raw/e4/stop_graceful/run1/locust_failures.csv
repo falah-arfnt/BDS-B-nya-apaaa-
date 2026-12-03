@@ -1,0 +1,15 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+READ,product_list,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),1,2026-12-03T12:54:11Z,2026-12-03T12:54:11Z
+READ,product_detail,OperationalError('consuming input failed: server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request.'),2,2026-12-03T12:54:11Z,2026-12-03T12:54:11Z
+WRITE,stock_update,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),5,2026-12-03T12:53:44Z,2026-12-03T12:53:44Z
+WRITE,stock_update,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",392,2026-12-03T12:53:49Z,2026-12-03T12:54:12Z
+READ,product_detail,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",240,2026-12-03T12:55:43Z,2026-12-03T12:57:38Z
+WRITE,checkout,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",859,2026-12-03T12:53:49Z,2026-12-03T12:54:12Z
+WRITE,checkout,AdminShutdown('terminating connection due to administrator command'),4,2026-12-03T12:53:43Z,2026-12-03T12:53:44Z
+WRITE,checkout,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),9,2026-12-03T12:53:44Z,2026-12-03T12:53:44Z
+READ,order_history,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",71,2026-12-03T12:55:43Z,2026-12-03T12:57:38Z
+WRITE,stock_update,AdminShutdown('terminating connection due to administrator command'),2,2026-12-03T12:53:44Z,2026-12-03T12:53:44Z
+READ,sales_report,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",33,2026-12-03T12:55:43Z,2026-12-03T12:57:38Z
+READ,sales_report,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),2,2026-12-03T12:54:11Z,2026-12-03T12:54:11Z
+READ,product_list,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",113,2026-12-03T12:55:44Z,2026-12-03T12:57:38Z
+READ,sales_report,OperationalError('consuming input failed: server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request.'),3,2026-12-03T12:54:11Z,2026-12-03T12:54:11Z

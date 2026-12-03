@@ -1,0 +1,3 @@
+ts,event,detail
+1796301288836,run_start,leader=pg6;users=100;duration=120
+1796301410095,run_end,locust_finished

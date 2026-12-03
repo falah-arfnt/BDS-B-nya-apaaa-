@@ -1,0 +1,15 @@
+{
+  "experiment": "E6",
+  "scenario": "former_leader_recovery",
+  "run": 3,
+  "load_scale": 1.0,
+  "users": 50,
+  "image_versions": {
+    "postgres": "postgres:16.8-bookworm",
+    "etcd": "quay.io/coreos/etcd:v3.5.16",
+    "haproxy": "haproxy:2.9.7-alpine",
+    "python": "python:3.11.11-slim-bookworm"
+  },
+  "cpus": "1.0",
+  "mem_limit": "512m"
+}

@@ -1,0 +1,22 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+READ,product_detail,SerializationFailure('terminating connection due to conflict with recovery\nDETAIL:  User query might have needed to see row versions that must be removed.\nHINT:  In a moment you should be able to reconnect to the database and repeat your command.'),1,2026-12-03T13:02:14Z,2026-12-03T13:02:14Z
+WRITE,checkout,OperationalError('consuming input failed: server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request.'),1,2026-12-03T13:02:00Z,2026-12-03T13:02:00Z
+READ,product_list,SerializationFailure('canceling statement due to conflict with recovery\nDETAIL:  User query might have needed to see row versions that must be removed.'),1,2026-12-03T13:02:15Z,2026-12-03T13:02:15Z
+READ,sales_report,SerializationFailure('terminating connection due to conflict with recovery\nDETAIL:  User query might have needed to see row versions that must be removed.\nHINT:  In a moment you should be able to reconnect to the database and repeat your command.'),1,2026-12-03T13:02:59Z,2026-12-03T13:02:59Z
+READ,product_list,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),4,2026-12-03T13:02:14Z,2026-12-03T13:02:30Z
+READ,order_history,OperationalError('consuming input failed: server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request.'),2,2026-12-03T13:02:14Z,2026-12-03T13:02:15Z
+READ,product_detail,OperationalError('consuming input failed: server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request.'),2,2026-12-03T13:02:14Z,2026-12-03T13:02:15Z
+WRITE,stock_update,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),2,2026-12-03T13:02:01Z,2026-12-03T13:02:01Z
+WRITE,stock_update,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",319,2026-12-03T13:02:06Z,2026-12-03T13:02:30Z
+READ,product_detail,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",133,2026-12-03T13:03:55Z,2026-12-03T13:04:58Z
+WRITE,checkout,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",726,2026-12-03T13:02:06Z,2026-12-03T13:02:30Z
+WRITE,checkout,AdminShutdown('terminating connection due to administrator command'),6,2026-12-03T13:02:00Z,2026-12-03T13:02:01Z
+WRITE,checkout,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),7,2026-12-03T13:02:01Z,2026-12-03T13:02:01Z
+READ,order_history,SerializationFailure('terminating connection due to conflict with recovery\nDETAIL:  User query might have needed to see row versions that must be removed.\nHINT:  In a moment you should be able to reconnect to the database and repeat your command.'),1,2026-12-03T13:03:05Z,2026-12-03T13:03:05Z
+READ,order_history,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",49,2026-12-03T13:03:55Z,2026-12-03T13:04:59Z
+WRITE,stock_update,AdminShutdown('terminating connection due to administrator command'),4,2026-12-03T13:02:01Z,2026-12-03T13:02:01Z
+READ,sales_report,SerializationFailure('canceling statement due to conflict with recovery\nDETAIL:  User query might have needed to see row versions that must be removed.'),10,2026-12-03T13:02:14Z,2026-12-03T13:03:05Z
+READ,sales_report,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",15,2026-12-03T13:04:00Z,2026-12-03T13:04:59Z
+READ,product_list,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",63,2026-12-03T13:03:55Z,2026-12-03T13:04:58Z
+READ,product_list,OperationalError('consuming input failed: server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request.'),1,2026-12-03T13:02:14Z,2026-12-03T13:02:14Z
+READ,sales_report,OperationalError('consuming input failed: server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request.'),4,2026-12-03T13:02:30Z,2026-12-03T13:02:59Z

@@ -1,0 +1,6 @@
+ts,event,detail
+1796215910030,run_start,leader=pg6;users=100;duration=150
+1796215985132,stop_replica,"nodes=pg1,pg2"
+1796215993324,haproxy_down,node=pg2;status=MAINT (resolution)
+1796215993838,haproxy_down,node=pg1;status=MAINT (resolution)
+1796216061416,run_end,locust_finished

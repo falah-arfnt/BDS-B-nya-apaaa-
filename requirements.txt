@@ -1,0 +1,7 @@
+# Dependensi Python proyek (semua versi di-pin)
+psycopg[binary]==3.3.9
+psycopg-pool==3.3.3
+locust==2.47.0
+pandas==3.1.2
+matplotlib==3.11.2
+python-dotenv==1.2.4

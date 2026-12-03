@@ -1,0 +1,262 @@
+# ==============================================================================
+# Orkestrasi Klaster PostgreSQL Distributed SQL (1 Primary + 5 Read Replica)
+# Menggunakan Patroni, etcd (1 node konsensus), dan HAProxy.
+# ==============================================================================
+
+x-patroni-base: &patroni-base
+  build:
+    context: ./docker/patroni
+    args:
+      POSTGRES_IMAGE: ${POSTGRES_IMAGE}
+  # Batas resource per node PostgreSQL agar adil saat pengujian di satu mesin
+  cpus: ${PG_CPUS}
+  mem_limit: ${PG_MEM_LIMIT}
+  # Perbesar /dev/shm dari default 64MB agar parallel query PostgreSQL tidak DiskFull
+  shm_size: 256m
+  depends_on:
+    etcd:
+      condition: service_healthy
+  healthcheck:
+    test: ["CMD-SHELL", "curl -sf http://localhost:8008/health || exit 1"]
+    interval: 5s
+    timeout: 3s
+    retries: 10
+    start_period: 15s
+  networks:
+    - bds-net
+  restart: unless-stopped
+
+services:
+  # --- Penyimpanan Konsensus (etcd) untuk Leader Lock Patroni ---
+  etcd:
+    image: ${ETCD_IMAGE}
+    container_name: bds-etcd
+    command:
+      - /usr/local/bin/etcd
+      - --name=etcd0
+      - --data-dir=/etcd-data
+      - --listen-client-urls=http://0.0.0.0:2379
+      - --advertise-client-urls=http://etcd:2379
+      - --listen-peer-urls=http://0.0.0.0:2380
+      - --initial-advertise-peer-urls=http://etcd:2380
+      - --initial-cluster=etcd0=http://etcd:2380
+      - --initial-cluster-state=new
+    ports:
+      - "${ETCD_CLIENT_PORT}:2379"
+    volumes:
+      - etcd_data:/etcd-data
+    healthcheck:
+      test: ["CMD", "etcdctl", "endpoint", "health"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - bds-net
+    restart: unless-stopped
+
+  # --- 6 Node PostgreSQL + Patroni (pg1..pg6) ---
+  pg1:
+    <<: *patroni-base
+    container_name: pg1
+    hostname: pg1
+    environment:
+      PATRONI_SCOPE: ${PATRONI_SCOPE}
+      PATRONI_TTL: ${PATRONI_TTL}
+      PATRONI_LOOP_WAIT: ${PATRONI_LOOP_WAIT}
+      PATRONI_RETRY_TIMEOUT: ${PATRONI_RETRY_TIMEOUT}
+      PATRONI_NAME: pg1
+      PATRONI_ETCD3_HOSTS: etcd:2379
+      PATRONI_RESTAPI_CONNECT_ADDRESS: pg1:8008
+      PATRONI_POSTGRESQL_CONNECT_ADDRESS: pg1:5432
+      PATRONI_SUPERUSER_USERNAME: ${PG_SUPERUSER}
+      PATRONI_SUPERUSER_PASSWORD: ${PG_SUPERUSER_PASSWORD}
+      PATRONI_REPLICATION_USERNAME: ${PG_REPLICATION_USER}
+      PATRONI_REPLICATION_PASSWORD: ${PG_REPLICATION_PASSWORD}
+      PG_DB: ${PG_DB}
+    volumes:
+      - pg1_data:/var/lib/postgresql/data
+      - ./db:/db:ro
+      - ./data/raw:/data/raw:ro
+
+  pg2:
+    <<: *patroni-base
+    container_name: pg2
+    hostname: pg2
+    environment:
+      PATRONI_SCOPE: ${PATRONI_SCOPE}
+      PATRONI_TTL: ${PATRONI_TTL}
+      PATRONI_LOOP_WAIT: ${PATRONI_LOOP_WAIT}
+      PATRONI_RETRY_TIMEOUT: ${PATRONI_RETRY_TIMEOUT}
+      PATRONI_NAME: pg2
+      PATRONI_ETCD3_HOSTS: etcd:2379
+      PATRONI_RESTAPI_CONNECT_ADDRESS: pg2:8008
+      PATRONI_POSTGRESQL_CONNECT_ADDRESS: pg2:5432
+      PATRONI_SUPERUSER_USERNAME: ${PG_SUPERUSER}
+      PATRONI_SUPERUSER_PASSWORD: ${PG_SUPERUSER_PASSWORD}
+      PATRONI_REPLICATION_USERNAME: ${PG_REPLICATION_USER}
+      PATRONI_REPLICATION_PASSWORD: ${PG_REPLICATION_PASSWORD}
+      PG_DB: ${PG_DB}
+    volumes:
+      - pg2_data:/var/lib/postgresql/data
+      - ./db:/db:ro
+      - ./data/raw:/data/raw:ro
+
+  pg3:
+    <<: *patroni-base
+    container_name: pg3
+    hostname: pg3
+    environment:
+      PATRONI_SCOPE: ${PATRONI_SCOPE}
+      PATRONI_TTL: ${PATRONI_TTL}
+      PATRONI_LOOP_WAIT: ${PATRONI_LOOP_WAIT}
+      PATRONI_RETRY_TIMEOUT: ${PATRONI_RETRY_TIMEOUT}
+      PATRONI_NAME: pg3
+      PATRONI_ETCD3_HOSTS: etcd:2379
+      PATRONI_RESTAPI_CONNECT_ADDRESS: pg3:8008
+      PATRONI_POSTGRESQL_CONNECT_ADDRESS: pg3:5432
+      PATRONI_SUPERUSER_USERNAME: ${PG_SUPERUSER}
+      PATRONI_SUPERUSER_PASSWORD: ${PG_SUPERUSER_PASSWORD}
+      PATRONI_REPLICATION_USERNAME: ${PG_REPLICATION_USER}
+      PATRONI_REPLICATION_PASSWORD: ${PG_REPLICATION_PASSWORD}
+      PG_DB: ${PG_DB}
+    volumes:
+      - pg3_data:/var/lib/postgresql/data
+      - ./db:/db:ro
+      - ./data/raw:/data/raw:ro
+
+  pg4:
+    <<: *patroni-base
+    container_name: pg4
+    hostname: pg4
+    environment:
+      PATRONI_SCOPE: ${PATRONI_SCOPE}
+      PATRONI_TTL: ${PATRONI_TTL}
+      PATRONI_LOOP_WAIT: ${PATRONI_LOOP_WAIT}
+      PATRONI_RETRY_TIMEOUT: ${PATRONI_RETRY_TIMEOUT}
+      PATRONI_NAME: pg4
+      PATRONI_ETCD3_HOSTS: etcd:2379
+      PATRONI_RESTAPI_CONNECT_ADDRESS: pg4:8008
+      PATRONI_POSTGRESQL_CONNECT_ADDRESS: pg4:5432
+      PATRONI_SUPERUSER_USERNAME: ${PG_SUPERUSER}
+      PATRONI_SUPERUSER_PASSWORD: ${PG_SUPERUSER_PASSWORD}
+      PATRONI_REPLICATION_USERNAME: ${PG_REPLICATION_USER}
+      PATRONI_REPLICATION_PASSWORD: ${PG_REPLICATION_PASSWORD}
+      PG_DB: ${PG_DB}
+    volumes:
+      - pg4_data:/var/lib/postgresql/data
+      - ./db:/db:ro
+      - ./data/raw:/data/raw:ro
+
+  pg5:
+    <<: *patroni-base
+    container_name: pg5
+    hostname: pg5
+    environment:
+      PATRONI_SCOPE: ${PATRONI_SCOPE}
+      PATRONI_TTL: ${PATRONI_TTL}
+      PATRONI_LOOP_WAIT: ${PATRONI_LOOP_WAIT}
+      PATRONI_RETRY_TIMEOUT: ${PATRONI_RETRY_TIMEOUT}
+      PATRONI_NAME: pg5
+      PATRONI_ETCD3_HOSTS: etcd:2379
+      PATRONI_RESTAPI_CONNECT_ADDRESS: pg5:8008
+      PATRONI_POSTGRESQL_CONNECT_ADDRESS: pg5:5432
+      PATRONI_SUPERUSER_USERNAME: ${PG_SUPERUSER}
+      PATRONI_SUPERUSER_PASSWORD: ${PG_SUPERUSER_PASSWORD}
+      PATRONI_REPLICATION_USERNAME: ${PG_REPLICATION_USER}
+      PATRONI_REPLICATION_PASSWORD: ${PG_REPLICATION_PASSWORD}
+      PG_DB: ${PG_DB}
+    volumes:
+      - pg5_data:/var/lib/postgresql/data
+      - ./db:/db:ro
+      - ./data/raw:/data/raw:ro
+
+  pg6:
+    <<: *patroni-base
+    container_name: pg6
+    hostname: pg6
+    environment:
+      PATRONI_SCOPE: ${PATRONI_SCOPE}
+      PATRONI_TTL: ${PATRONI_TTL}
+      PATRONI_LOOP_WAIT: ${PATRONI_LOOP_WAIT}
+      PATRONI_RETRY_TIMEOUT: ${PATRONI_RETRY_TIMEOUT}
+      PATRONI_NAME: pg6
+      PATRONI_ETCD3_HOSTS: etcd:2379
+      PATRONI_RESTAPI_CONNECT_ADDRESS: pg6:8008
+      PATRONI_POSTGRESQL_CONNECT_ADDRESS: pg6:5432
+      PATRONI_SUPERUSER_USERNAME: ${PG_SUPERUSER}
+      PATRONI_SUPERUSER_PASSWORD: ${PG_SUPERUSER_PASSWORD}
+      PATRONI_REPLICATION_USERNAME: ${PG_REPLICATION_USER}
+      PATRONI_REPLICATION_PASSWORD: ${PG_REPLICATION_PASSWORD}
+      PG_DB: ${PG_DB}
+    volumes:
+      - pg6_data:/var/lib/postgresql/data
+      - ./db:/db:ro
+      - ./data/raw:/data/raw:ro
+
+  # --- Load Balancer HAProxy (port 5000 tulis, 5001 baca, 7000 stats) ---
+  haproxy:
+    image: ${HAPROXY_IMAGE}
+    container_name: bds-haproxy
+    # Jalankan sebagai root agar dapat menulis admin.sock ke named volume /var/run/haproxy
+    user: "0:0"
+    depends_on:
+      - pg1
+      - pg2
+      - pg3
+      - pg4
+      - pg5
+      - pg6
+    environment:
+      HAPROXY_CHECK_INTER: ${HAPROXY_CHECK_INTER}
+      HAPROXY_CHECK_FALL: ${HAPROXY_CHECK_FALL}
+      HAPROXY_CHECK_RISE: ${HAPROXY_CHECK_RISE}
+    ports:
+      - "${HAPROXY_WRITE_PORT}:5000"
+      - "${HAPROXY_READ_PORT}:5001"
+      - "${HAPROXY_STATS_PORT}:7000"
+      - "127.0.0.1:${HAPROXY_ADMIN_PORT}:9999"
+    volumes:
+      - ./haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+      - haproxy_sock:/var/run/haproxy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:7000/ >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - bds-net
+    restart: unless-stopped
+
+  # --- PostgreSQL Sementara untuk Fase 1 (Import & Pembersihan Data Olist) ---
+  # Jalankan hanya saat persiapan data: docker compose --profile setup up -d pg-temp
+  pg-temp:
+    image: ${POSTGRES_IMAGE}
+    profiles: ["setup"]
+    container_name: bds-pg-temp
+    environment:
+      POSTGRES_USER: ${PG_SUPERUSER}
+      POSTGRES_PASSWORD: ${PG_SUPERUSER_PASSWORD}
+      POSTGRES_DB: ${PG_DB}
+    ports:
+      - "${PG_TEMP_PORT}:5432"
+    volumes:
+      - ./data/raw:/data/raw:ro
+      - ./db:/db:ro
+      - pg_temp_data:/var/lib/postgresql/data
+    networks:
+      - bds-net
+
+volumes:
+  etcd_data:
+  pg1_data:
+  pg2_data:
+  pg3_data:
+  pg4_data:
+  pg5_data:
+  pg6_data:
+  pg_temp_data:
+  haproxy_sock:
+
+networks:
+  bds-net:
+    driver: bridge

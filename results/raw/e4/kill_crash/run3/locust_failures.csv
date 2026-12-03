@@ -1,0 +1,15 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+WRITE,checkout,OperationalError('consuming input failed: server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request.'),1,2026-12-02T13:42:56Z,2026-12-02T13:42:56Z
+READ,product_list,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),2,2026-12-02T13:43:25Z,2026-12-02T13:43:25Z
+WRITE,stock_update,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),7,2026-12-02T13:42:56Z,2026-12-02T13:42:56Z
+WRITE,stock_update,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",374,2026-12-02T13:43:02Z,2026-12-02T13:43:26Z
+READ,product_detail,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",241,2026-12-02T13:44:57Z,2026-12-02T13:46:51Z
+WRITE,checkout,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",879,2026-12-02T13:43:01Z,2026-12-02T13:43:26Z
+WRITE,stock_update,ReadOnlySqlTransaction('cannot execute UPDATE in a read-only transaction'),2,2026-12-02T13:43:20Z,2026-12-02T13:43:20Z
+WRITE,checkout,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),12,2026-12-02T13:42:56Z,2026-12-02T13:42:56Z
+READ,order_history,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",75,2026-12-02T13:44:57Z,2026-12-02T13:46:51Z
+READ,sales_report,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",30,2026-12-02T13:45:02Z,2026-12-02T13:46:51Z
+READ,sales_report,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),2,2026-12-02T13:43:25Z,2026-12-02T13:43:25Z
+READ,product_list,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",111,2026-12-02T13:44:57Z,2026-12-02T13:46:52Z
+WRITE,checkout,ReadOnlySqlTransaction('cannot execute INSERT in a read-only transaction'),4,2026-12-02T13:43:20Z,2026-12-02T13:43:20Z
+READ,sales_report,OperationalError('consuming input failed: server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request.'),2,2026-12-02T13:43:25Z,2026-12-02T13:43:25Z

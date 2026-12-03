@@ -1,0 +1,8 @@
+ts,event,detail
+1796214875496,run_start,target=pg1;leader=pg6
+1796214885538,stop_node,node=pg1
+1796214908598,active_leader_during_outage,leader=pg6
+1796214908598,node_up,node=pg1
+1796214915598,node_synced,node=pg1;leader=pg6
+1796214970271,sync_verified,all_match=1;count=104575;md5=586abb4aa7e9ced1d4dbb2c8f80ef599
+1796214970272,run_end,finished

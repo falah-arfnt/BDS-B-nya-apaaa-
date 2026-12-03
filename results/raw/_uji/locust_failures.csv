@@ -1,0 +1,16 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+WRITE,checkout,"QueryCanceled('canceling statement due to statement timeout\nCONTEXT:  while locking tuple (940,94) in relation ""products""')",1,2026-12-03T10:33:57Z,2026-12-03T10:33:57Z
+WRITE,stock_update,"QueryCanceled('canceling statement due to statement timeout\nCONTEXT:  while rechecking updated tuple (937,118) in relation ""products""')",1,2026-12-03T10:33:38Z,2026-12-03T10:33:38Z
+WRITE,checkout,"QueryCanceled('canceling statement due to statement timeout\nCONTEXT:  while rechecking updated tuple (936,90) in relation ""products""')",1,2026-12-03T10:33:14Z,2026-12-03T10:33:14Z
+WRITE,checkout,"QueryCanceled('canceling statement due to statement timeout\nCONTEXT:  while rechecking updated tuple (937,125) in relation ""products""')",2,2026-12-03T10:33:42Z,2026-12-03T10:33:42Z
+WRITE,checkout,"QueryCanceled('canceling statement due to statement timeout\nCONTEXT:  while rechecking updated tuple (937,43) in relation ""products""')",1,2026-12-03T10:33:25Z,2026-12-03T10:33:25Z
+WRITE,stock_update,"QueryCanceled('canceling statement due to statement timeout\nCONTEXT:  while rechecking updated tuple (937,36) in relation ""products""')",1,2026-12-03T10:33:22Z,2026-12-03T10:33:22Z
+WRITE,checkout,"QueryCanceled('canceling statement due to statement timeout\nCONTEXT:  while rechecking updated tuple (937,124) in relation ""products""')",1,2026-12-03T10:33:41Z,2026-12-03T10:33:41Z
+WRITE,checkout,"QueryCanceled('canceling statement due to statement timeout\nCONTEXT:  while rechecking updated tuple (940,95) in relation ""products""')",1,2026-12-03T10:33:57Z,2026-12-03T10:33:57Z
+WRITE,checkout,"QueryCanceled('canceling statement due to statement timeout\nCONTEXT:  while locking tuple (940,90) in relation ""products""')",1,2026-12-03T10:33:54Z,2026-12-03T10:33:54Z
+WRITE,checkout,"QueryCanceled('canceling statement due to statement timeout\nCONTEXT:  while rechecking updated tuple (937,119) in relation ""products""')",2,2026-12-03T10:33:39Z,2026-12-03T10:33:39Z
+WRITE,checkout,"QueryCanceled('canceling statement due to statement timeout\nCONTEXT:  while locking tuple (940,26) in relation ""products""')",1,2026-12-03T10:34:04Z,2026-12-03T10:34:04Z
+WRITE,checkout,"QueryCanceled('canceling statement due to statement timeout\nCONTEXT:  while rechecking updated tuple (937,33) in relation ""products""')",1,2026-12-03T10:33:22Z,2026-12-03T10:33:22Z
+WRITE,checkout,"QueryCanceled('canceling statement due to statement timeout\nCONTEXT:  while rechecking updated tuple (940,102) in relation ""products""')",1,2026-12-03T10:34:01Z,2026-12-03T10:34:01Z
+WRITE,checkout,"QueryCanceled('canceling statement due to statement timeout\nCONTEXT:  while locking tuple (940,95) in relation ""products""')",1,2026-12-03T10:33:57Z,2026-12-03T10:33:57Z
+WRITE,checkout,"QueryCanceled('canceling statement due to statement timeout\nCONTEXT:  while rechecking updated tuple (936,29) in relation ""products""')",1,2026-12-03T10:33:07Z,2026-12-03T10:33:07Z

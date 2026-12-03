@@ -1,0 +1,9 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+READ,product_detail,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),3,2026-12-02T12:53:05Z,2026-12-02T12:53:05Z
+READ,product_list,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),3,2026-12-02T12:53:05Z,2026-12-02T12:53:05Z
+READ,sales_report,"AdminShutdown('terminating background worker ""parallel worker"" due to administrator command\nCONTEXT:  parallel worker')",1,2026-12-02T12:53:05Z,2026-12-02T12:53:05Z
+READ,order_history,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),1,2026-12-02T12:53:05Z,2026-12-02T12:53:05Z
+READ,sales_report,AdminShutdown('terminating connection due to administrator command'),2,2026-12-02T12:53:05Z,2026-12-02T12:53:05Z
+READ,product_detail,AdminShutdown('terminating connection due to administrator command'),3,2026-12-02T12:53:05Z,2026-12-02T12:53:05Z
+READ,order_history,AdminShutdown('terminating connection due to administrator command'),2,2026-12-02T12:53:05Z,2026-12-02T12:53:05Z
+READ,product_list,AdminShutdown('terminating connection due to administrator command'),2,2026-12-02T12:53:05Z,2026-12-02T12:53:05Z

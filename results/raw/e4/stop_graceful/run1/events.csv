@@ -1,0 +1,6 @@
+ts,event,detail
+1796302177540,run_start,initial_leader=pg6;mode=stop;kill_at=240s
+1796302423641,stop_leader,node=pg6;cmd=docker stop
+1796302452435,new_leader,node=pg4;old_leader=pg6
+1796302659832,run_end,locust_finished
+1796302660068,heartbeat_audit,new_leader=pg4;acked=4286;present=4286;lost=0
