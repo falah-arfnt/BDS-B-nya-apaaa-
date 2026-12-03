@@ -1,2 +1,1 @@
 Method,Name,Error,Occurrences,First Seen,Last Seen
-WRITE,checkout,"QueryCanceled('canceling statement due to statement timeout\nCONTEXT:  while rechecking updated tuple (63,48) in relation ""products""')",1,2026-12-03T12:38:43Z,2026-12-03T12:38:43Z

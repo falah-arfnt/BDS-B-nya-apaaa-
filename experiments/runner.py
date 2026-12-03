@@ -60,8 +60,13 @@ def get_leader_and_replicas() -> tuple[str, list[str]]:
 
 
 def ensure_cluster_healthy(expected_replicas: int = 5, timeout_sec: int = 120) -> tuple[str, list[str]]:
-    """Pastikan seluruh container pg1..pg6 berjalan dan klaster sehat (1 Leader + N Replica streaming)."""
-    subprocess.run(["docker", "start", *ALL_PG_NODES], cwd=ROOT_DIR, capture_output=True, check=False)
+    """Pastikan seluruh container klaster berjalan dan klaster sehat (1 Leader + N Replica streaming)."""
+    subprocess.run(
+        ["docker", "start", "bds-etcd", *ALL_PG_NODES, "bds-haproxy"],
+        cwd=ROOT_DIR,
+        capture_output=True,
+        check=False,
+    )
     deadline = time.monotonic() + timeout_sec
     last_err = ""
     while time.monotonic() < deadline:
@@ -76,6 +81,25 @@ def ensure_cluster_healthy(expected_replicas: int = 5, timeout_sec: int = 120) -
             last_err = str(exc)
         time.sleep(2.0)
     raise TimeoutError(f"Klaster tidak sehat dalam {timeout_sec}s: {last_err}")
+
+
+def wait_for_leader(exclude_node: str | None = None, timeout_sec: int = 90) -> str:
+    """Tunggu hingga Patroni memilih satu Leader yang berjalan."""
+    deadline = time.monotonic() + timeout_sec
+    while time.monotonic() < deadline:
+        try:
+            members = get_cluster_members()
+            leaders = [
+                m["Member"]
+                for m in members
+                if m.get("Role") == "Leader" and m.get("State") == "running" and m["Member"] != exclude_node
+            ]
+            if len(leaders) == 1:
+                return leaders[0]
+        except Exception:
+            pass
+        time.sleep(0.5)
+    raise TimeoutError(f"Leader baru belum terpilih dalam {timeout_sec}s.")
 
 
 def haproxy_admin_cmd(command: str) -> str:
@@ -96,10 +120,20 @@ def haproxy_admin_cmd(command: str) -> str:
         return b"".join(chunks).decode("utf-8", errors="replace")
 
 
-def set_all_haproxy_ready() -> None:
+def set_all_haproxy_ready(wait_up_replicas: int = 5, timeout_sec: int = 30) -> None:
+    """Aktifkan seluruh backend pg_read dan tunggu sampai replica terdeteksi UP di HAProxy."""
     for node in ALL_PG_NODES:
         haproxy_admin_cmd(f"set server pg_read/{node} state ready")
-    time.sleep(3.0)
+    deadline = time.monotonic() + timeout_sec
+    while time.monotonic() < deadline:
+        try:
+            statuses = get_haproxy_pg_read_status()
+            up_count = sum(1 for st in statuses.values() if st == "UP")
+            if up_count >= wait_up_replicas:
+                return
+        except Exception:
+            pass
+        time.sleep(1.0)
 
 
 def get_haproxy_pg_read_status() -> dict[str, str]:
@@ -580,9 +614,9 @@ def run_e6(repeats: int, skip_existing: bool = False) -> None:
             events = EventLogger(run_dir / "events.csv")
             events.log("run_start", f"target={target_node};leader={leader}")
 
-            monitors = start_monitors(run_dir, 150, "both", f"e6-{scenario}-r{r}")
+            monitors = start_monitors(run_dir, 180, "both", f"e6-{scenario}-r{r}")
             locust_proc = subprocess.Popen(
-                build_locust_cmd(run_dir, use_shape=False, users=users, duration_sec=90),
+                build_locust_cmd(run_dir, use_shape=False, users=users, duration_sec=120),
                 cwd=ROOT_DIR,
                 env=mixed_env(30, use_shape=False),
             )
@@ -593,10 +627,10 @@ def run_e6(repeats: int, skip_existing: bool = False) -> None:
                 events.log("stop_node", f"node={target_node}")
                 run_cmd(["docker", "stop", target_node])
 
-                # Biarkan failover / penulisan berlangsung selama 20 detik agar ada divergensi WAL nyata
-                time.sleep(20)
-                active_leader, _ = get_leader_and_replicas()
+                # Tunggu leader aktif terpilih (bisa >20s bila bekas leader dimatikan), lalu biarkan tulis berjalan 15s
+                active_leader = wait_for_leader(exclude_node=target_node, timeout_sec=90)
                 events.log("active_leader_during_outage", f"leader={active_leader}")
+                time.sleep(15)
 
                 log_msg(f"E6 {scenario} run {r}: menyalakan kembali {target_node}")
                 events.log("node_up", f"node={target_node}")
@@ -644,9 +678,13 @@ def run_e6(repeats: int, skip_existing: bool = False) -> None:
                 time.sleep(2.0)
                 verify_cluster_sync(run_dir, events)
             finally:
+                if locust_proc.poll() is None:
+                    locust_proc.terminate()
+                    locust_proc.wait(timeout=10)
                 events.log("run_end", "finished")
                 stop_monitors(monitors)
                 events.close()
+                ensure_cluster_healthy(expected_replicas=5, timeout_sec=120)
 
 
 def main() -> None:

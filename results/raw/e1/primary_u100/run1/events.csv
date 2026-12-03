@@ -1,3 +1,3 @@
 ts,event,detail
-1796297566396,run_start,leader=pg6;users=100;duration=120
-1796297688157,run_end,locust_finished
+1796316248261,run_start,leader=pg1;users=100;duration=120
+1796316369841,run_end,locust_finished

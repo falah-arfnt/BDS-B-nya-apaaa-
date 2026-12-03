@@ -1,3 +1,2 @@
 Method,Name,Error,Occurrences,First Seen,Last Seen
-READ,product_list,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),1,2026-12-02T12:38:05Z,2026-12-02T12:38:05Z
-READ,order_history,AdminShutdown('terminating connection due to administrator command'),1,2026-12-02T12:38:05Z,2026-12-02T12:38:05Z
+READ,order_history,AdminShutdown('terminating connection due to administrator command'),1,2026-12-03T19:14:43Z,2026-12-03T19:14:43Z

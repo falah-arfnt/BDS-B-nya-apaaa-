@@ -1,8 +1,8 @@
 ts,event,detail
-1796214775929,run_start,target=pg1;leader=pg1
-1796214785968,stop_node,node=pg1
-1796214808047,active_leader_during_outage,leader=pg6
-1796214808047,node_up,node=pg1
-1796214811252,node_synced,node=pg1;leader=pg6
-1796214870465,sync_verified,all_match=1;count=103463;md5=aae5b797e77b5c86d4c9ab71bfd8e3f2
-1796214870465,run_end,finished
+1796324892510,run_start,target=pg3;leader=pg3
+1796324902545,stop_node,node=pg3
+1796324925401,active_leader_during_outage,leader=pg6
+1796324940400,node_up,node=pg3
+1796324955441,node_synced,node=pg3;leader=pg6
+1796325017352,sync_verified,all_match=1;count=105133;md5=e197d77e6e41c6b55416cbe45ea6cf8c
+1796325017352,run_end,finished

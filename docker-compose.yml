@@ -219,7 +219,8 @@ services:
       - ./haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
       - haproxy_sock:/var/run/haproxy
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:7000/ >/dev/null || exit 1"]
+      # Gunakan 127.0.0.1 (IPv4) karena Alpine wget me-resolve localhost ke IPv6 ::1
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:7000/ >/dev/null || exit 1"]
       interval: 5s
       timeout: 3s
       retries: 5

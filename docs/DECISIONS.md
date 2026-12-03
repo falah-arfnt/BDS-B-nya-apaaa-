@@ -74,6 +74,12 @@ Dokumen ini mencatat setiap keputusan teknis dan desain beserta alternatif yang 
 - **Alternatif yang dipertimbangkan:** Mengandalkan resolusi DNS satu kali saat HAProxy startup atau me-restart HAProxy setiap kali ada container PostgreSQL yang direstart.
 - **Alasan:** Saat container PostgreSQL direcreate atau di-restart (mis. pada E4/E5/E6), Docker dapat memberikan IP bridge baru. Tanpa resolver dinamis, HAProxy tetap menyimpan IP lama sehingga `pg4`/`pg5` tertukar di backend. Dengan `docker_dns`, HAProxy otomatis memperbarui IP tiap 5 detik.
 
+## 15. Perbaikan Healthcheck HAProxy (`127.0.0.1`) & Polling Leader E6 (Fase 6)
+- **Keputusan:** Mengubah URL healthcheck container `bds-haproxy` di `docker-compose.yml` dari `http://localhost:7000/` ke `http://127.0.0.1:7000/`, menambah fungsi `wait_for_leader()` di `runner.py` untuk `run_e6`, serta menunggu HAProxy backend `pg_read` `UP` penuh di `set_all_haproxy_ready()`.
+- **Alternatif yang dipertimbangkan:** Menambahkan `bind :::7000 v4v6` di HAProxy atau tidur tetap `sleep(20)` di E6.
+- **Alasan:** Di image Alpine, `wget` me-resolve `localhost` ke IPv6 `::1` sehingga ditolak oleh `bind *:7000` (IPv4) dan membuat status container terbaca `unhealthy`. Selain itu, failover leader di E6 dapat memakan waktu >20 detik pada beban campuran, sehingga `wait_for_leader()` mencegah `RuntimeError` yang memutus E6 sebelum fase pemulihan selesai.
+
+
 
 
 

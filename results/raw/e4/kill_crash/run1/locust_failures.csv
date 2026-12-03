@@ -1,27 +1,18 @@
 Method,Name,Error,Occurrences,First Seen,Last Seen
-READ,product_detail,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),6,2026-12-02T13:26:50Z,2026-12-02T13:27:51Z
-READ,product_detail,SerializationFailure('terminating connection due to conflict with recovery\nDETAIL:  User query might have needed to see row versions that must be removed.\nHINT:  In a moment you should be able to reconnect to the database and repeat your command.'),2,2026-12-02T13:27:20Z,2026-12-02T13:27:21Z
-WRITE,checkout,OperationalError('consuming input failed: server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request.'),1,2026-12-02T13:26:18Z,2026-12-02T13:26:18Z
-READ,product_list,SerializationFailure('canceling statement due to conflict with recovery\nDETAIL:  User query might have needed to see row versions that must be removed.'),3,2026-12-02T13:27:21Z,2026-12-02T13:27:51Z
-READ,product_detail,SerializationFailure('canceling statement due to conflict with recovery\nLINE 4:                 FROM products p\n                             ^\nDETAIL:  User query might have needed to see row versions that must be removed.'),1,2026-12-02T13:27:21Z,2026-12-02T13:27:21Z
-WRITE,stock_update,OperationalError('consuming input failed: server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request.'),1,2026-12-02T13:26:18Z,2026-12-02T13:26:18Z
-READ,product_list,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),3,2026-12-02T13:26:50Z,2026-12-02T13:27:51Z
-READ,order_history,OperationalError('consuming input failed: server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request.'),3,2026-12-02T13:27:20Z,2026-12-02T13:27:51Z
-READ,order_history,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),1,2026-12-02T13:27:20Z,2026-12-02T13:27:20Z
-READ,product_detail,OperationalError('consuming input failed: server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request.'),8,2026-12-02T13:27:20Z,2026-12-02T13:27:53Z
-WRITE,stock_update,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),6,2026-12-02T13:26:18Z,2026-12-02T13:26:19Z
-WRITE,stock_update,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",402,2026-12-02T13:26:24Z,2026-12-02T13:26:50Z
-READ,product_detail,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",211,2026-12-02T13:28:18Z,2026-12-02T13:30:13Z
-WRITE,checkout,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",800,2026-12-02T13:26:24Z,2026-12-02T13:26:51Z
-WRITE,stock_update,ReadOnlySqlTransaction('cannot execute UPDATE in a read-only transaction'),4,2026-12-02T13:26:44Z,2026-12-02T13:26:44Z
-WRITE,checkout,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),12,2026-12-02T13:26:18Z,2026-12-02T13:26:19Z
-READ,order_history,SerializationFailure('terminating connection due to conflict with recovery\nDETAIL:  User query might have needed to see row versions that must be removed.\nHINT:  In a moment you should be able to reconnect to the database and repeat your command.'),1,2026-12-02T13:27:21Z,2026-12-02T13:27:21Z
-READ,order_history,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",78,2026-12-02T13:28:17Z,2026-12-02T13:30:12Z
-READ,product_detail,SerializationFailure('canceling statement due to conflict with recovery\nDETAIL:  User query might have needed to see row versions that must be removed.'),2,2026-12-02T13:27:21Z,2026-12-02T13:27:21Z
-READ,sales_report,SerializationFailure('canceling statement due to conflict with recovery\nDETAIL:  User query might have needed to see row versions that must be removed.'),18,2026-12-02T13:27:20Z,2026-12-02T13:27:53Z
-READ,sales_report,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",34,2026-12-02T13:28:17Z,2026-12-02T13:30:02Z
-READ,product_list,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",133,2026-12-02T13:28:18Z,2026-12-02T13:30:13Z
-READ,product_list,SerializationFailure('terminating connection due to conflict with recovery\nDETAIL:  User query might have needed to see row versions that must be removed.\nHINT:  In a moment you should be able to reconnect to the database and repeat your command.'),3,2026-12-02T13:27:21Z,2026-12-02T13:27:21Z
-WRITE,checkout,ReadOnlySqlTransaction('cannot execute INSERT in a read-only transaction'),10,2026-12-02T13:26:44Z,2026-12-02T13:26:44Z
-READ,product_list,OperationalError('consuming input failed: server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request.'),5,2026-12-02T13:26:50Z,2026-12-02T13:27:51Z
-READ,sales_report,OperationalError('consuming input failed: server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request.'),6,2026-12-02T13:26:50Z,2026-12-02T13:27:52Z
+WRITE,checkout,OperationalError('consuming input failed: server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request.'),2,2026-12-03T18:27:19Z,2026-12-03T18:27:19Z
+WRITE,stock_update,OperationalError('consuming input failed: server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request.'),1,2026-12-03T18:27:19Z,2026-12-03T18:27:19Z
+READ,order_history,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),1,2026-12-03T18:27:48Z,2026-12-03T18:27:48Z
+READ,product_detail,OperationalError('consuming input failed: server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request.'),1,2026-12-03T18:28:52Z,2026-12-03T18:28:52Z
+WRITE,stock_update,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),5,2026-12-03T18:27:19Z,2026-12-03T18:27:19Z
+WRITE,stock_update,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",286,2026-12-03T18:27:24Z,2026-12-03T18:27:49Z
+READ,product_detail,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",265,2026-12-03T18:29:24Z,2026-12-03T18:31:19Z
+WRITE,checkout,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",678,2026-12-03T18:27:24Z,2026-12-03T18:27:49Z
+WRITE,stock_update,ReadOnlySqlTransaction('cannot execute UPDATE in a read-only transaction'),28,2026-12-03T18:27:43Z,2026-12-03T18:27:44Z
+WRITE,checkout,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),11,2026-12-03T18:27:19Z,2026-12-03T18:27:19Z
+READ,order_history,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",54,2026-12-03T18:29:24Z,2026-12-03T18:31:19Z
+READ,sales_report,SerializationFailure('canceling statement due to conflict with recovery\nDETAIL:  User query might have needed to see row versions that must be removed.'),8,2026-12-03T18:28:52Z,2026-12-03T18:28:52Z
+READ,sales_report,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",32,2026-12-03T18:29:25Z,2026-12-03T18:31:19Z
+READ,product_list,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",108,2026-12-03T18:29:24Z,2026-12-03T18:31:19Z
+WRITE,checkout,ReadOnlySqlTransaction('cannot execute INSERT in a read-only transaction'),64,2026-12-03T18:27:42Z,2026-12-03T18:27:44Z
+READ,product_list,OperationalError('consuming input failed: server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request.'),3,2026-12-03T18:27:48Z,2026-12-03T18:28:52Z
+READ,sales_report,OperationalError('consuming input failed: server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request.'),4,2026-12-03T18:27:48Z,2026-12-03T18:27:48Z

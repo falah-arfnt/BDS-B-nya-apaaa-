@@ -1,5 +1,5 @@
 Method,Name,Error,Occurrences,First Seen,Last Seen
-READ,sales_report,AdminShutdown('terminating connection due to administrator command'),3,2026-12-02T12:45:03Z,2026-12-02T12:45:03Z
-READ,product_detail,AdminShutdown('terminating connection due to administrator command'),2,2026-12-02T12:45:03Z,2026-12-02T12:45:03Z
-READ,order_history,AdminShutdown('terminating connection due to administrator command'),1,2026-12-02T12:45:03Z,2026-12-02T12:45:03Z
-READ,product_list,AdminShutdown('terminating connection due to administrator command'),2,2026-12-02T12:45:03Z,2026-12-02T12:45:03Z
+READ,product_list,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),2,2026-12-03T18:52:04Z,2026-12-03T18:52:04Z
+READ,sales_report,AdminShutdown('terminating connection due to administrator command'),2,2026-12-03T18:52:04Z,2026-12-03T18:52:04Z
+READ,sales_report,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),1,2026-12-03T18:52:04Z,2026-12-03T18:52:04Z
+READ,product_list,AdminShutdown('terminating connection due to administrator command'),1,2026-12-03T18:52:04Z,2026-12-03T18:52:04Z

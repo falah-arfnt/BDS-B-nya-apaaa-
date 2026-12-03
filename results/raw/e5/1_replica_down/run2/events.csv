@@ -1,5 +1,5 @@
 ts,event,detail
-1796215427521,run_start,leader=pg6;users=100;duration=150
-1796215502611,stop_replica,nodes=pg1
-1796215511044,haproxy_down,node=pg1;status=MAINT (resolution)
-1796215579053,run_end,locust_finished
+1796323848877,run_start,leader=pg1;users=100;duration=150
+1796323923969,stop_replica,nodes=pg2
+1796323933241,haproxy_down,node=pg2;status=MAINT (resolution)
+1796324000370,run_end,locust_finished

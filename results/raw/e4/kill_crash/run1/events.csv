@@ -1,6 +1,6 @@
 ts,event,detail
-1796217731559,run_start,initial_leader=pg6;mode=kill;kill_at=240s
-1796217978532,stop_leader,node=pg6;cmd=docker kill
-1796218011270,new_leader,node=pg1;old_leader=pg6
-1796218213681,run_end,locust_finished
-1796218213889,heartbeat_audit,new_leader=pg1;acked=4291;present=4291;lost=0
+1796322197967,run_start,initial_leader=pg1;mode=kill;kill_at=240s
+1796322439495,stop_leader,node=pg1;cmd=docker kill
+1796322463489,new_leader,node=pg6;old_leader=pg1
+1796322680594,run_end,locust_finished
+1796322680806,heartbeat_audit,new_leader=pg6;acked=4273;present=4273;lost=0

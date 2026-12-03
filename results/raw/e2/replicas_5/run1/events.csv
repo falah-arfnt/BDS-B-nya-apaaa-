@@ -1,3 +1,3 @@
 ts,event,detail
-1796300646285,haproxy_replicas_active,"count=5;active=pg1,pg2,pg3,pg4,pg5;maint="
-1796300767424,run_end,locust_finished
+1796319241794,haproxy_replicas_active,"count=5;active=pg2,pg3,pg4,pg5,pg6;maint="
+1796319362874,run_end,locust_finished

@@ -1,2 +1,1 @@
 Method,Name,Error,Occurrences,First Seen,Last Seen
-READ,product_list,SerializationFailure('terminating connection due to conflict with recovery\nDETAIL:  User was holding shared buffer pin for too long.\nHINT:  In a moment you should be able to reconnect to the database and repeat your command.'),2,2026-12-03T12:09:47Z,2026-12-03T12:09:47Z

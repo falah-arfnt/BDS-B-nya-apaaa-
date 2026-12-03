@@ -1,6 +1,8 @@
 Method,Name,Error,Occurrences,First Seen,Last Seen
-READ,product_detail,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),1,2026-12-02T12:33:30Z,2026-12-02T12:33:30Z
-WRITE,stock_update,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),1,2026-12-02T12:33:06Z,2026-12-02T12:33:06Z
-WRITE,stock_update,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",59,2026-12-02T12:33:11Z,2026-12-02T12:33:29Z
-WRITE,checkout,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",132,2026-12-02T12:33:11Z,2026-12-02T12:33:29Z
-WRITE,checkout,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),6,2026-12-02T12:33:06Z,2026-12-02T12:33:06Z
+READ,product_detail,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),2,2026-12-03T19:08:52Z,2026-12-03T19:08:52Z
+READ,order_history,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),2,2026-12-03T19:08:52Z,2026-12-03T19:08:52Z
+WRITE,stock_update,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),2,2026-12-03T19:08:22Z,2026-12-03T19:08:22Z
+WRITE,stock_update,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",56,2026-12-03T19:08:28Z,2026-12-03T19:08:46Z
+WRITE,checkout,"PoolTimeout(""couldn't get a connection after 5.00 sec"")",144,2026-12-03T19:08:28Z,2026-12-03T19:08:47Z
+WRITE,checkout,AdminShutdown('terminating connection due to administrator command'),1,2026-12-03T19:08:22Z,2026-12-03T19:08:22Z
+WRITE,checkout,OperationalError('consuming input failed: could not receive data from server: Software caused connection abort (0x00002745/10053)'),4,2026-12-03T19:08:22Z,2026-12-03T19:08:22Z
